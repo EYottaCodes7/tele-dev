@@ -1,0 +1,75 @@
+# Production stack: Postgres, API, ingestion worker, web, and Caddy (automatic HTTPS).
+# Usage: see LAUNCH.md. All secrets come from .env (never committed).
+x-backend-env: &backend-env
+  TELEDEV_ENV: prod
+  TELEDEV_DATABASE_URL: postgresql+psycopg2://teledev:${POSTGRES_PASSWORD}@db:5432/teledev
+  TELEDEV_SECRET_KEY: ${TELEDEV_SECRET_KEY}
+  TELEDEV_PUBLIC_URL: https://${DOMAIN}
+  TELEDEV_UPLOAD_DIR: /data/uploads
+  TELEDEV_TELEGRAM_SESSION_PATH: /data/secrets/telethon
+  TELEDEV_TELEGRAM_API_ID: ${TELEDEV_TELEGRAM_API_ID:-}
+  TELEDEV_TELEGRAM_API_HASH: ${TELEDEV_TELEGRAM_API_HASH:-}
+  TELEDEV_TELEGRAM_BOT_TOKEN: ${TELEDEV_TELEGRAM_BOT_TOKEN:-}
+  TELEDEV_TELEGRAM_BOT_USERNAME: ${TELEDEV_TELEGRAM_BOT_USERNAME:-}
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: teledev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: teledev
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teledev -d teledev"]
+      interval: 5s
+      retries: 10
+
+  migrate:
+    build: ./backend
+    environment: *backend-env
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    environment: *backend-env
+    volumes: [appdata:/data]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    build: ./backend
+    restart: unless-stopped
+    environment: *backend-env
+    command: ["python", "-m", "app.worker"]
+    volumes: [appdata:/data]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [api]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESS: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [api, web]
+
+volumes:
+  pgdata:
+  appdata:
+  caddy_data:
+  caddy_config:

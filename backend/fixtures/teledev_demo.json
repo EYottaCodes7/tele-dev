@@ -1,0 +1,14 @@
+[
+  {"id": 1, "date": "2026-11-23T07:40:00Z", "text": "Hiring: Junior Backend Developer (SAMPLE POST)\nAcme Labs is looking for a junior developer with Python and SQL skills. Addis Ababa, hybrid. Apply now before the deadline.\nThis is sample data for the Tele Dev prototype, not a real vacancy."},
+  {"id": 2, "date": "2026-11-23T06:15:00Z", "text": "Summer internship program (SAMPLE POST)\nFinal-year computer science students can apply for a 3-month internship in web development. Sample data only."},
+  {"id": 3, "date": "2026-11-22T18:30:00Z", "text": "Addis Hackathon (SAMPLE POST)\nA 48-hour hackathon on fintech and agriculture ideas. Teams of up to 4. Registration is open. Sample data only."},
+  {"id": 4, "date": "2026-11-22T12:00:00Z", "text": "Free Python course for beginners (SAMPLE POST)\nA step-by-step roadmap from variables to building a small API. Sample data only."},
+  {"id": 5, "date": "2026-11-22T09:05:00Z", "text": "Freelance React developer needed (SAMPLE POST)\nShort contract to build a dashboard. Remote. Sample data only."},
+  {"id": 6, "date": "2026-11-21T16:45:00Z", "text": "Flutter meetup this Saturday (SAMPLE POST)\nLightning talks and networking. Sample data only."},
+  {"id": 7, "date": "2026-11-21T10:20:00Z", "text": "Machine learning for Amharic text (SAMPLE POST)\nA short overview of how teams approach tokenization and evaluation for Ge'ez script. Sample data only."},
+  {"id": 8, "date": "2026-11-20T14:10:00Z", "text": "Docker and Postgres: a practical backend setup (SAMPLE POST)\nA walkthrough of running a FastAPI service with a database locally. Sample data only."},
+  {"id": 9, "date": "2026-11-20T08:30:00Z", "text": "A local fintech startup announces a new payments product (SAMPLE POST)\nInvented news item used to show how the news category looks. Sample data only."},
+  {"id": 10, "date": "2026-11-19T17:00:00Z", "text": "የስራ ማስታወቂያ፡ ሶፍትዌር ገንቢ (ናሙና)\nይህ የናሙና መረጃ ነው፤ እውነተኛ ማስታወቂያ አይደለም።"},
+  {"id": 11, "date": "2026-11-19T11:00:00Z", "text": "ሃካቶን ምዝገባ ተጀምሯል (ናሙና)\nይህ የናሙና መረጃ ነው።"},
+  {"id": 12, "date": "2026-11-18T09:00:00Z", "text": "ሰው ሰራሽ አስተውሎት በኢትዮጵያ (ናሙና)\nይህ የናሙና መረጃ ነው።"}
+]

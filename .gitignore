@@ -1,0 +1,15 @@
+# secrets & local state: never commit
+.env
+.env.*
+!.env.example
+!.env.production.example
+backend/secrets/
+*.session
+*.session-journal
+backend/uploads/
+*.db
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.next/
